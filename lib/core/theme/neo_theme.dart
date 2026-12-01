@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
-/// Centralized Neo-Brutalist color tokens for GeoCam.
+/// Centralized Neo-Brutalist color tokens for GeoCam (Light Editorial theme).
 abstract final class NeoColors {
-  // Light palette — warm stone-ivory & crisp slate ink
-  static const Color lightBackground = Color(0xFFF4F1EA);
+  // Light palette — crisp paper white & ink black
+  static const Color lightBackground = Color(0xFFF7F7F4);
   static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightSurfaceAlt = Color(0xFFE9E5DA);
-  static const Color lightText = Color(0xFF18181B);
-  static const Color lightTextSecondary = Color(0xFF5A5A62);
-  static const Color lightBorder = Color(0xFF18181B);
+  static const Color lightSurfaceAlt = Color(0xFFEFECE4);
+  static const Color lightText = Color(0xFF111111);
+  static const Color lightTextSecondary = Color(0xFF52525B);
+  static const Color lightBorder = Color(0xFF111111);
 
-  // Dark palette — deep charcoal & soft bone
+  // Dark palette (retained for ThemeData compatibility; app runs in light mode)
   static const Color darkBackground = Color(0xFF141416);
   static const Color darkSurface = Color(0xFF1E1E22);
   static const Color darkSurfaceAlt = Color(0xFF28282E);
@@ -18,15 +18,17 @@ abstract final class NeoColors {
   static const Color darkTextSecondary = Color(0xFFA1A1AA);
   static const Color darkBorder = Color(0xFFEAE6DC);
 
-  // Shared brand & semantic accents
-  static const Color electricYellow = Color(0xFFD6F800);
-  static const Color cobaltBlue = Color(0xFF2B4EFF);
+  // Editorial multi-color accents (professional, non-flashy)
+  static const Color electricYellow = Color(0xFFF6D96B); // Warm editorial gold
+  static const Color warmBanner = Color(0xFFFDF4C8);
+  static const Color cobaltBlue = Color(0xFF2563EB);
+  static const Color indigoPurple = Color(0xFF7C3AED);
   static const Color success = Color(0xFF16A34A);
   static const Color error = Color(0xFFDC2626);
-  static const Color warning = Color(0xFFF59E0B);
+  static const Color warning = Color(0xFFD97706);
   static const Color neutralGrey = Color(0xFF71717A);
-  static const Color black = Color(0xFF18181B);
-  static const Color white = Color(0xFFF4F1EA);
+  static const Color black = Color(0xFF111111);
+  static const Color white = Color(0xFFFFFFFF);
 }
 
 /// ThemeExtension carrying Neo-Brutalist tokens for light and dark modes.

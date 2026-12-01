@@ -514,6 +514,7 @@ class _TopStatusBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final neo = context.neo;
+    final canPop = Navigator.canPop(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
@@ -522,6 +523,17 @@ class _TopStatusBar extends StatelessWidget {
       ),
       child: Row(
         children: [
+          if (canPop) ...[
+            NeoIconButton(
+              icon: Icons.arrow_back_sharp,
+              tooltip: 'Back to Home',
+              onPressed: () => Navigator.pop(context),
+              size: 38,
+              iconSize: 18,
+              withShadow: false,
+            ),
+            const SizedBox(width: 8),
+          ],
           Flexible(
             child: GPSStatusIndicator(
               snapshot: location,

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:geocam/core/theme/neo_theme.dart';
-import 'package:geocam/features/camera/camera_page.dart';
+import 'package:geocam/features/landing/landing_page.dart';
 
 /// Animated Neo-Brutalist splash screen transitioning smoothly to [CameraPage].
 class SplashPage extends StatefulWidget {
@@ -56,18 +56,18 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
     _introController.forward();
 
     if (widget.autoNavigate) {
-      _navTimer = Timer(const Duration(milliseconds: 1550), _goToCamera);
+      _navTimer = Timer(const Duration(milliseconds: 1550), _goToLanding);
     }
   }
 
-  void _goToCamera() {
+  void _goToLanding() {
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
       PageRouteBuilder<void>(
         transitionDuration: const Duration(milliseconds: 350),
         pageBuilder: (_, animation, _) => FadeTransition(
           opacity: animation,
-          child: const CameraPage(),
+          child: const LandingPage(),
         ),
       ),
     );

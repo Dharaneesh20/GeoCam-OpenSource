@@ -13,11 +13,11 @@ enum MapProviderPreference {
   String get label {
     switch (this) {
       case MapProviderPreference.auto:
-        return 'Auto (Google then OSM)';
+        return 'Auto (Google → Leaflet/OSM)';
       case MapProviderPreference.google:
-        return 'Google only';
+        return 'Google (auto-fallback to Leaflet/OSM)';
       case MapProviderPreference.osm:
-        return 'OSM only';
+        return 'Leaflet / OpenStreetMap';
     }
   }
 

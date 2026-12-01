@@ -23,13 +23,11 @@ class GeoCamApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final settings = ref.watch(settingsProvider);
     return MaterialApp(
       title: 'GeoCam',
       debugShowCheckedModeBanner: false,
       theme: NeoTheme.light(),
-      darkTheme: NeoTheme.dark(),
-      themeMode: settings.flutterThemeMode,
+      themeMode: ThemeMode.light,
       home: home ?? const SplashPage(),
     );
   }

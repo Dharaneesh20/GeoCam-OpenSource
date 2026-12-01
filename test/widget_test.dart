@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geocam/core/theme/neo_theme.dart';
+import 'package:geocam/features/landing/landing_page.dart';
 import 'package:geocam/features/location/location_service.dart';
 import 'package:geocam/features/overlay/location_stamp.dart';
 import 'package:geocam/features/settings/settings_model.dart';
@@ -168,13 +169,13 @@ void main() {
     expect(find.text('MAP'), findsOneWidget);
 
     await tester.scrollUntilVisible(
-      find.text('OSM only'),
+      find.text('Leaflet / OpenStreetMap'),
       200,
       scrollable: mainScrollable,
     );
-    await tester.ensureVisible(find.text('OSM only'));
+    await tester.ensureVisible(find.text('Leaflet / OpenStreetMap'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('OSM only'));
+    await tester.tap(find.text('Leaflet / OpenStreetMap'));
     await tester.pump();
     expect(settings.mapProviderPreference, MapProviderPreference.osm);
 
@@ -184,6 +185,32 @@ void main() {
       scrollable: mainScrollable,
     );
     expect(find.text('Dharaneesh20'), findsOneWidget);
+    expect(find.text('github.com/Dharaneesh20'), findsOneWidget);
+  });
+
+  testWidgets('LandingPage renders app overview, metrics, and developer footer', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: NeoTheme.light(),
+          home: const LandingPage(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('GEOCAM'), findsOneWidget);
+    expect(find.text('OPEN CAMERA →'), findsOneWidget);
+
+    final mainScrollable = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(
+      find.text('DEVELOPED BY DHARANEESH20'),
+      200,
+      scrollable: mainScrollable,
+    );
+    expect(find.text('DEVELOPED BY DHARANEESH20'), findsOneWidget);
     expect(find.text('github.com/Dharaneesh20'), findsOneWidget);
   });
 }

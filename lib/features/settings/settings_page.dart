@@ -281,31 +281,15 @@ class SettingsPage extends ConsumerWidget {
           const NeoSectionHeader(title: 'Appearance'),
           NeoCard(
             padding: EdgeInsets.zero,
-            child: Column(
-              children: [
-                _themeOptionTile(
-                  context,
-                  s,
-                  keyValue: 'light',
-                  title: 'Light mode',
-                  icon: Icons.light_mode_sharp,
-                ),
-                _themeOptionTile(
-                  context,
-                  s,
-                  keyValue: 'dark',
-                  title: 'Dark mode',
-                  icon: Icons.dark_mode_sharp,
-                ),
-                _themeOptionTile(
-                  context,
-                  s,
-                  keyValue: 'system',
-                  title: 'System default',
-                  icon: Icons.brightness_auto_sharp,
-                  showDivider: false,
-                ),
-              ],
+            child: NeoSettingsTile(
+              leading: Icons.light_mode_sharp,
+              title: 'Light Editorial Theme',
+              subtitle: 'High-contrast paper white with warm gold & ink borders',
+              showDivider: false,
+              trailing: NeoStatusBadge(
+                label: 'ACTIVE',
+                indicatorColor: NeoColors.success,
+              ),
             ),
           ),
           const SizedBox(height: 20),
@@ -357,35 +341,6 @@ class SettingsPage extends ConsumerWidget {
     );
   }
 
-  Widget _themeOptionTile(
-    BuildContext context,
-    AppSettings s, {
-    required String keyValue,
-    required String title,
-    required IconData icon,
-    bool showDivider = true,
-  }) {
-    final neo = context.neo;
-    final selected = s.themeMode == keyValue;
-    return NeoSettingsTile(
-      leading: icon,
-      title: title,
-      showDivider: showDivider,
-      trailing: Container(
-        width: 22,
-        height: 22,
-        decoration: BoxDecoration(
-          color: selected ? neo.accent : neo.surfaceAlt,
-          border: Border.all(color: neo.border, width: 2),
-        ),
-        child: selected
-            ? const Icon(Icons.check_sharp, size: 14, color: NeoColors.black)
-            : null,
-      ),
-      onTap: () => s.setValue('themeMode', keyValue),
-    );
-  }
-
   String _qualityLabel(String q) {
     switch (q) {
       case 'medium':
@@ -400,11 +355,11 @@ class SettingsPage extends ConsumerWidget {
   String _mapSubtitle(MapProviderPreference pref) {
     switch (pref) {
       case MapProviderPreference.auto:
-        return 'Tries Google Static Maps, falls back to OpenStreetMap';
+        return 'Tries Google Static Maps, falls back to Leaflet/OSM';
       case MapProviderPreference.google:
-        return 'Uses Google Static Maps when API key is configured';
+        return 'Uses Google Static Maps when key works, else Leaflet/OSM';
       case MapProviderPreference.osm:
-        return 'Uses OpenStreetMap tiles directly';
+        return 'Uses Leaflet / OpenStreetMap tiles directly';
     }
   }
 

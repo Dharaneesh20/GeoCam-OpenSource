@@ -103,14 +103,12 @@ class MapThumbnailService {
 
     switch (preference) {
       case MapProviderPreference.auto:
-        if (googleApiKey.isNotEmpty) {
-          result = await _fetchGoogleStaticMap(lat, lng, googleApiKey);
-        }
-        result ??= await _fetchOsmTile(lat, lng);
       case MapProviderPreference.google:
         if (googleApiKey.isNotEmpty) {
           result = await _fetchGoogleStaticMap(lat, lng, googleApiKey);
         }
+        // Automatically fall back to Leaflet/OpenStreetMap tiles if Google fails or has no key.
+        result ??= await _fetchOsmTile(lat, lng);
       case MapProviderPreference.osm:
         result = await _fetchOsmTile(lat, lng);
     }

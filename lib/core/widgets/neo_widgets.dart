@@ -30,7 +30,7 @@ class NeoPageRoute<T> extends PageRouteBuilder<T> {
       );
 }
 
-enum NeoButtonVariant { primary, secondary, surface, danger }
+enum NeoButtonVariant { primary, secondary, highlight, surface, danger }
 
 /// Rectangular Neo-Brutalist button with thick border, hard shadow, and press animation.
 class NeoButton extends StatefulWidget {
@@ -67,11 +67,14 @@ class _NeoButtonState extends State<NeoButton> {
     final Color fg;
     switch (widget.variant) {
       case NeoButtonVariant.primary:
-        bg = neo.accent;
-        fg = NeoColors.black;
+        bg = NeoColors.black;
+        fg = NeoColors.white;
       case NeoButtonVariant.secondary:
         bg = neo.secondaryAccent;
         fg = NeoColors.white;
+      case NeoButtonVariant.highlight:
+        bg = neo.accent;
+        fg = NeoColors.black;
       case NeoButtonVariant.surface:
         bg = neo.surface;
         fg = neo.textPrimary;
