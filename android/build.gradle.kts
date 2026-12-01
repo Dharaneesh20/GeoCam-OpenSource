@@ -30,8 +30,13 @@ subprojects {
     }
     afterEvaluate {
         extensions.findByName("android")?.let { androidExtension ->
-            androidExtension.javaClass.methods.firstOrNull { it.name == "setCompileSdk" && it.parameterTypes.size == 1 }?.invoke(androidExtension, 36)
-            androidExtension.javaClass.methods.firstOrNull { it.name == "compileSdkVersion" && it.parameterTypes.size == 1 }?.invoke(androidExtension, 36)
+            val intMethod = androidExtension.javaClass.methods.firstOrNull {
+                (it.name == "setCompileSdk" || it.name == "compileSdkVersion") &&
+                    it.parameterTypes.size == 1 &&
+                    (it.parameterTypes[0] == Int::class.javaPrimitiveType ||
+                        it.parameterTypes[0] == Integer::class.java)
+            }
+            intMethod?.invoke(androidExtension, 36)
         }
     }
 }
