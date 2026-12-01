@@ -170,17 +170,13 @@ class _TopBrandBar extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 32,
-            height: 32,
+            width: 36,
+            height: 36,
             decoration: BoxDecoration(
               color: NeoColors.black,
               border: Border.all(color: neo.border, width: 1.5),
             ),
-            child: const Icon(
-              Icons.camera_alt_outlined,
-              size: 18,
-              color: NeoColors.electricYellow,
-            ),
+            child: Image.asset('assets/images/app_logo.png', fit: BoxFit.cover),
           ),
           const SizedBox(width: 10),
           Expanded(

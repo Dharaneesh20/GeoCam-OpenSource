@@ -210,53 +210,14 @@ class _GeoCamLogoMark extends StatelessWidget {
   Widget build(BuildContext context) {
     final neo = context.neo;
     return Container(
-      width: 96,
-      height: 96,
+      width: 104,
+      height: 104,
       decoration: neo.boxDecoration(
-        color: neo.surface,
-        borderWidth: 3,
-        shadowOffset: const Offset(6, 6),
+        color: NeoColors.black,
+        borderWidth: 2.5,
+        shadowOffset: const Offset(4, 4),
       ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              color: neo.secondaryAccent,
-              border: Border.all(color: neo.border, width: 2.5),
-            ),
-          ),
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: neo.accent,
-              border: Border.all(color: neo.border, width: 2.5),
-            ),
-            child: Center(
-              child: Container(
-                width: 10,
-                height: 10,
-                color: NeoColors.black,
-              ),
-            ),
-          ),
-          Positioned(
-            top: 8,
-            right: 8,
-            child: Container(
-              width: 10,
-              height: 10,
-              decoration: BoxDecoration(
-                color: NeoColors.error,
-                border: Border.all(color: neo.border, width: 1.5),
-              ),
-            ),
-          ),
-        ],
-      ),
+      child: Image.asset('assets/images/app_logo.png', fit: BoxFit.cover),
     );
   }
 }

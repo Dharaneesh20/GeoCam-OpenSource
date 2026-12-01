@@ -1,35 +1,64 @@
-# GeoCam
+<p align="center">
+  <img src="assets/images/app_logo.png" alt="GeoCam Logo" width="110" />
+</p>
 
-GeoCam is an Android-only Flutter camera app that previews a captured photo with a geolocation stamp and saves the composed image to the `GeoCam` gallery album. It has no login, ads, analytics, or crash-reporting SDK.
+<h1 align="center">GeoCam</h1>
 
-## Run
+<p align="center">
+  <strong>Capture. Locate. Remember.</strong><br/>
+  Open-source Android geotagged camera built with Flutter. No ads, no trackers, no lock-in.
+</p>
 
-1. Install Flutter stable and an Android device or emulator.
-2. From this directory run `flutter pub get`.
-3. Run `flutter run`.
+---
 
-The app requests camera and location permission at runtime. Location is optional: photos still save with `Location unavailable` when GPS is disabled or unavailable.
+## What it does
 
-## Tests and checks
+GeoCam stamps real-time GPS coordinates, street addresses, timestamps, and a live map thumbnail directly onto your photos — in both portrait and landscape.
 
-```text
+- **Live GPS & Geocoding** — Fine and approximate location support with an 8-second capture fallback and long-press GPS diagnostics.
+- **Smart Map Thumbnails** — Bring your own Google Static Maps API key in Settings, or let it automatically fall back to **Leaflet / OpenStreetMap** tiles.
+- **Classic Photo Stamp** — Clean `GPS Map Camera` style overlay on both the live viewfinder and saved/shared photos.
+- **Save & Share** — Exports composed photos straight to the `GeoCam` album or shares anywhere.
+
+---
+
+## Quick Start
+
+```bash
+flutter pub get
+flutter run
+```
+
+Build a release APK:
+
+```bash
+flutter build apk --release
+```
+
+Run checks:
+
+```bash
 flutter analyze
 flutter test
 ```
 
-## Current layout
+---
 
-```text
-lib/main.dart
-android/app/src/main/AndroidManifest.xml
-test/widget_test.dart
-```
+## Maps Setup (Optional)
 
-The core UI is intentionally kept in one small entry point for this first runnable build. The next extraction step is to split the existing models, settings controller, camera page, compose page, gallery page, and settings page into `features/camera`, `features/location`, `features/overlay`, `features/compose`, `features/gallery`, and `features/settings`.
+No API key is required out of the box — GeoCam defaults to **Auto (Google → Leaflet/OSM)** and automatically falls back to OpenStreetMap tiles.
 
-## Known limitations
+If you want Google satellite thumbnails, open **Settings → Map** inside the app and paste your own **Google Static Maps API key**. It is stored locally on your device and can be replaced or deleted anytime.
 
-- The saved composition is a PNG rendered from the review boundary, so native EXIF GPS tags and JPEG quality 90 encoding are not yet applied.
-- Map providers and map tile caching are not yet wired; the map setting is retained for the overlay API.
-- Gallery browsing currently points users to the GeoCam album; MediaStore enumeration and delete/share actions remain to be added.
-- A Google Static Maps key is not needed by this build. When a provider is added, keep it in `android/local.properties` or a resource named `GOOGLE_STATIC_MAPS_KEY`; never place it in Dart source.
+---
+
+## Stack
+
+- **Flutter** + **Riverpod**
+- `camera` · `geolocator` · `geocoding` · `gal` · `share_plus` · `shared_preferences` · `url_launcher`
+
+---
+
+## Developer
+
+Built by **Dharaneesh20** — [github.com/Dharaneesh20](https://github.com/Dharaneesh20)
