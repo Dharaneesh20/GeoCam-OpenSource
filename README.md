@@ -9,6 +9,12 @@
   Open-source Android geotagged camera built with Flutter. No ads, no trackers, no lock-in.
 </p>
 
+<p align="center">
+  <a href="https://github.com/Dharaneesh20/GeoCam-OpenSource/releases/">
+    <img src="https://img.shields.io/badge/Download-Latest%20APK-16A34A?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest Release APK" />
+  </a>
+</p>
+
 ---
 
 ## What it does
