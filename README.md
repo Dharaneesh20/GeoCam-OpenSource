@@ -10,6 +10,9 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Dharaneesh20/GeoCam-OpenSource/actions/workflows/flutter.yml">
+    <img src="https://github.com/Dharaneesh20/GeoCam-OpenSource/actions/workflows/flutter.yml/badge.svg?branch=main" alt="Flutter CI/CD status" />
+  </a>
   <a href="https://github.com/Dharaneesh20/GeoCam-OpenSource/releases/">
     <img src="https://img.shields.io/badge/Download-Latest%20APK-16A34A?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest Release APK" />
   </a>
@@ -46,7 +49,20 @@ Run checks:
 ```bash
 flutter analyze
 flutter test
+flutter build apk --release
 ```
+
+### CI/CD Status
+
+The GitHub Actions workflow runs analysis, tests, and a release APK build on every push and pull request to `main`. The badge above shows the latest GitHub status automatically: **passing** (green) or **failing** (red).
+
+A local verification performed on 2026-12-02 passed:
+
+- `flutter analyze --fatal-infos`
+- `flutter test`
+- `flutter build apk --release`
+
+Tagged releases (`v*`) are published to GitHub Releases with the generated APK.
 
 ---
 
