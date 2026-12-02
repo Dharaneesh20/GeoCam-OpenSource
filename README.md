@@ -65,6 +65,14 @@ If you want Google satellite thumbnails, open **Settings → Map** inside the ap
 
 ---
 
+## Project Policies
+
+- [MIT License](LICENSE)
+- [Security Policy](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+
+---
+
 ## Developer
 
 Built by **Dharaneesh20** — [github.com/Dharaneesh20](https://github.com/Dharaneesh20)

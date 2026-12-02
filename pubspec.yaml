@@ -1,6 +1,8 @@
 name: geocam
 description: "A personal geotagged camera app."
 publish_to: 'none'
+repository: https://github.com/Dharaneesh20/GeoCam-OpenSource
+license: MIT
 version: 1.0.0+1
 environment:
   sdk: ^3.12.1
