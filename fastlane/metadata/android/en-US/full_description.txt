@@ -1,0 +1,16 @@
+GeoCam is an open-source Android geotagged camera built with Flutter.
+
+Capture photos while embedding real-time GPS coordinates, street addresses, timestamps, map thumbnails, custom notes, and a GeoCam badge directly into the image.
+
+Features:
+- Live GPS lock with fine and approximate location support
+- Address lookup and location diagnostics
+- Classic GPS Map Camera-style photo stamp
+- OpenStreetMap tile thumbnails with no API key
+- Optional Google Static Maps integration using a key entered by the user
+- Portrait and landscape stamp support
+- Gallery and Android share actions
+- Configurable flash, camera, quality, date format, stamp scale, and appearance
+- No advertising or analytics SDK
+
+GeoCam stores preferences locally on the device. Photos are saved locally or shared through Android. Optional map providers receive only the location request needed to generate a map thumbnail.

@@ -44,3 +44,9 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 scripts/release.ps1
+
+# Android release signing secrets
+android/key.properties
+android/.kotlin/
+*.jks
+*.keystore

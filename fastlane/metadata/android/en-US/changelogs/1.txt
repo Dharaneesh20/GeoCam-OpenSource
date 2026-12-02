@@ -1,0 +1,6 @@
+Initial public release of GeoCam.
+
+- Live GPS location stamps
+- OpenStreetMap and optional Google Static Maps thumbnails
+- Camera, gallery, sharing, and settings screens
+- Customizable stamp appearance and content

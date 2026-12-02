@@ -70,6 +70,8 @@ If you want Google satellite thumbnails, open **Settings → Map** inside the ap
 - [MIT License](LICENSE)
 - [Security Policy](SECURITY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Privacy Policy](PRIVACY.md)
+- [F-Droid Submission Guide](FDROID.md)
 
 ---
 
